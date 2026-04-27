@@ -68,12 +68,12 @@ Example (generic) workflow:
 
 ```bash
 # Build images (names are examples; use your actual image names/tags)
-docker build -t <your-registry>/ticket-web:latest ./web
-docker build -t <your-registry>/ticket-app:latest ./app
+docker build -t <your-registry>/flask-app:latest ./app
+docker build -t <your-registry>/apache-web:latest ./web
 
 # Push to registry (skip if your cluster can access local images)
-docker push <your-registry>/ticket-web:latest
-docker push <your-registry>/ticket-app:latest
+docker push <your-registry>/flask-app:latest
+docker push <your-registry>/apache-web:latest
 ```
 
 ## 2) Create a namespace (recommended)
@@ -119,7 +119,3 @@ Once they all have a status of running, use `CTRL-C` to back out of the watch mo
 ```bash
 kubectl delete namespace ticket-app
 ```
-
-# Feedback (Optional)
-
-<!-- Do you have any feedback you would like to give us after completing this lab? What are some things you enjoyed? What about others that you felt was lackluster? Or maybe there was something that wasn't covered that you wish was? -->
